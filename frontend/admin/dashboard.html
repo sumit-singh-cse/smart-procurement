@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Smart Procurement</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="admin-header">
+
+        <div class="admin-logo">
+            <h1>Smart Procurement</h1>
+        </div>
+
+        <nav class="admin-navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="dashboard.html" class="active">
+                Dashboard
+            </a>
+
+            <a href="#" onclick="adminLogout()">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-dashboard-page">
+
+
+        <!-- WELCOME -->
+
+        <section class="admin-welcome">
+
+            <div>
+
+                <p class="admin-label">
+                    ADMIN PORTAL
+                </p>
+
+                <h2>
+                    Admin Dashboard
+                </h2>
+
+                <p>
+                    Manage farmers, procurement centres,
+                    bookings and live queues.
+                </p>
+
+            </div>
+
+            <div class="admin-date">
+
+                <span>
+                    Today's Date
+                </span>
+
+                <strong id="adminDate">
+                    --
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="admin-stats">
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    Registered Farmers
+                </span>
+
+                <strong id="totalFarmers">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    Today's Bookings
+                </span>
+
+                <strong id="todayBookings">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    Active Queue
+                </span>
+
+                <strong id="activeQueue">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <span>
+                    Completed Procurement
+                </span>
+
+                <strong id="completedProcurement">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DASHBOARD GRID ================= -->
+
+        <section class="admin-grid">
+
+
+            <!-- FARMERS -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <div>
+
+                        <p class="card-label">
+                            FARMERS
+                        </p>
+
+                        <h3>
+                            Registered Farmers
+                        </h3>
+
+                    </div>
+
+                    <span class="admin-card-icon">
+                        👨‍🌾
+                    </span>
+
+                </div>
+
+
+                <div class="admin-card-content">
+
+                    <strong id="farmerCount">
+                        0
+                    </strong>
+
+                    <p>
+                        Total farmers registered
+                        on the platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKINGS -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <div>
+
+                        <p class="card-label">
+                            BOOKINGS
+                        </p>
+
+                        <h3>
+                            Today's Bookings
+                        </h3>
+
+                    </div>
+
+                    <span class="admin-card-icon">
+                        📅
+                    </span>
+
+                </div>
+
+
+                <div class="admin-card-content">
+
+                    <strong id="bookingCount">
+                        0
+                    </strong>
+
+                    <p>
+                        Procurement slots booked
+                        for today.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUEUE -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <div>
+
+                        <p class="card-label">
+                            LIVE QUEUE
+                        </p>
+
+                        <h3>
+                            Queue Monitoring
+                        </h3>
+
+                    </div>
+
+                    <span class="admin-card-icon">
+                        👥
+                    </span>
+
+                </div>
+
+
+                <div class="admin-card-content">
+
+                    <strong id="queueCount">
+                        0
+                    </strong>
+
+                    <p>
+                        Farmers currently waiting
+                        in procurement queues.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CENTRES -->
+
+            <div class="admin-card">
+
+                <div class="admin-card-header">
+
+                    <div>
+
+                        <p class="card-label">
+                            CENTRES
+                        </p>
+
+                        <h3>
+                            Procurement Centres
+                        </h3>
+
+                    </div>
+
+                    <span class="admin-card-icon">
+                        🏢
+                    </span>
+
+                </div>
+
+
+                <div class="admin-card-content">
+
+                    <strong id="centreCount">
+                        3
+                    </strong>
+
+                    <p>
+                        Active procurement centres
+                        available.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOOKINGS TABLE ================= -->
+
+        <section class="admin-table-section">
+
+            <div class="admin-section-header">
+
+                <div>
+
+                    <p class="card-label">
+                        RECENT ACTIVITY
+                    </p>
+
+                    <h2>
+                        Recent Bookings
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshBookings"
+                    class="admin-refresh-btn"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Booking ID
+                            </th>
+
+                            <th>
+                                Farmer
+                            </th>
+
+                            <th>
+                                Centre
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="bookingTableBody">
+
+                        <tr>
+
+                            <td>
+                                --
+                            </td>
+
+                            <td>
+                                No bookings yet
+                            </td>
+
+                            <td>
+                                --
+                            </td>
+
+                            <td>
+                                --
+                            </td>
+
+                            <td>
+                                --
+                            </td>
+
+                            <td>
+                                <span class="table-status pending">
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="admin-actions">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+
+            <div class="admin-action-container">
+
+
+                <button
+                    type="button"
+                    class="admin-action-card"
+                    id="manageFarmers"
+                >
+
+                    <strong>
+                        👨‍🌾 Manage Farmers
+                    </strong>
+
+                    <span>
+                        View registered farmer information.
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="admin-action-card"
+                    id="manageBookings"
+                >
+
+                    <strong>
+                        📋 Manage Bookings
+                    </strong>
+
+                    <span>
+                        Review and manage procurement slots.
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="admin-action-card"
+                    id="manageQueue"
+                >
+
+                    <strong>
+                        👥 Manage Queue
+                    </strong>
+
+                    <span>
+                        Monitor active procurement queues.
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="admin-action-card"
+                    id="manageCentres"
+                >
+
+                    <strong>
+                        🏢 Manage Centres
+                    </strong>
+
+                    <span>
+                        Manage procurement centre information.
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="admin-footer">
+
+        <p>
+            Smart Procurement System
+        </p>
+
+        <p>
+            Administration Dashboard
+        </p>
+
+    </footer>
+
+
+    <script src="../js/admin.js"></script>
+
+</body>
+
+</html>

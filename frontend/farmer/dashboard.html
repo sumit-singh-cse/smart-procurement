@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Dashboard - Smart Procurement</title>
+
+    <link rel="stylesheet" href="../css/farmer.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <h1>Smart Procurement</h1>
+        </div>
+
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="register.html">
+                Register
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="dashboard.html" class="active">
+                Dashboard
+            </a>
+
+            <a href="book-slot.html">
+                Book Slot
+            </a>
+
+            <a href="live-queue.html">
+                Live Queue
+            </a>
+
+            <a href="track-status.html">
+                Track Status
+            </a>
+
+            <a href="../admin/login.html">
+                Admin
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <main class="dashboard-page">
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <p class="welcome-small">
+                    Farmer Dashboard
+                </p>
+
+                <h2>
+                    Welcome, <span id="farmerName">Farmer</span>
+                </h2>
+
+                <p>
+                    Manage your procurement activities
+                    from one place.
+                </p>
+
+            </div>
+
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="stats-container">
+
+
+            <div class="stat-card">
+
+                <span class="stat-title">
+                    Booking ID
+                </span>
+
+                <strong id="bookingId">
+                    Not Booked
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-title">
+                    Slot Date
+                </span>
+
+                <strong id="slotDate">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-title">
+                    Queue Position
+                </span>
+
+                <strong id="queuePosition">
+                    --
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-title">
+                    Procurement Status
+                </span>
+
+                <strong
+                    id="procurementStatus"
+                    class="status-text"
+                >
+                    Not Started
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= DASHBOARD GRID ================= -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- PROFILE -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Farmer Profile
+                    </h3>
+
+                    <a href="register.html">
+                        Edit
+                    </a>
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <div>
+
+                        <span>
+                            Full Name
+                        </span>
+
+                        <strong id="profileName">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Mobile Number
+                        </span>
+
+                        <strong id="profileMobile">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong id="profileEmail">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Location
+                        </span>
+
+                        <strong id="profileLocation">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Current Booking
+                    </h3>
+
+                    <a href="book-slot.html">
+                        Book / Change
+                    </a>
+
+                </div>
+
+
+                <div class="slot-info">
+
+
+                    <div class="slot-item">
+
+                        <span>
+                            Procurement Centre
+                        </span>
+
+                        <strong id="slotCentre">
+                            No Centre Selected
+                        </strong>
+
+                    </div>
+
+
+                    <div class="slot-item">
+
+                        <span>
+                            Date
+                        </span>
+
+                        <strong id="slotDateDetail">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="slot-item">
+
+                        <span>
+                            Time
+                        </span>
+
+                        <strong id="slotTime">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- LIVE QUEUE -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Live Queue
+                    </h3>
+
+                    <a href="live-queue.html">
+                        View
+                    </a>
+
+                </div>
+
+
+                <div class="queue-dashboard">
+
+                    <div class="queue-display">
+
+                        <span>
+                            Current Position
+                        </span>
+
+                        <strong id="dashboardQueuePosition">
+                            --
+                        </strong>
+
+                        <p>
+                            Track your position
+                            in real time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROCUREMENT STATUS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Procurement Progress
+                    </h3>
+
+                    <a href="track-status.html">
+                        Details
+                    </a>
+
+                </div>
+
+
+                <div class="procurement-status">
+
+
+                    <div class="status-step completed">
+
+                        <span>
+                            1
+                        </span>
+
+                        <small>
+                            Booked
+                        </small>
+
+                    </div>
+
+
+                    <div class="status-line"></div>
+
+
+                    <div class="status-step">
+
+                        <span>
+                            2
+                        </span>
+
+                        <small>
+                            Waiting
+                        </small>
+
+                    </div>
+
+
+                    <div class="status-line"></div>
+
+
+                    <div class="status-step">
+
+                        <span>
+                            3
+                        </span>
+
+                        <small>
+                            Procurement
+                        </small>
+
+                    </div>
+
+
+                    <div class="status-line"></div>
+
+
+                    <div class="status-step">
+
+                        <span>
+                            4
+                        </span>
+
+                        <small>
+                            Payment
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="quick-actions">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+
+            <div class="action-container">
+
+
+                <a
+                    href="book-slot.html"
+                    class="action-card"
+                >
+
+                    <strong>
+                        📅 Book a Slot
+                    </strong>
+
+                    <span>
+                        Schedule your procurement visit.
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="live-queue.html"
+                    class="action-card"
+                >
+
+                    <strong>
+                        👥 Live Queue
+                    </strong>
+
+                    <span>
+                        Check your current queue position.
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="track-status.html"
+                    class="action-card"
+                >
+
+                    <strong>
+                        📦 Track Status
+                    </strong>
+
+                    <span>
+                        Track procurement and payment.
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            Smart Procurement System
+        </p>
+
+        <p>
+            Farmer Dashboard
+        </p>
+
+    </footer>
+
+
+    <script src="../js/farmer.js"></script>
+
+</body>
+
+</html>

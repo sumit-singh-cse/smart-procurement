@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Queue - Smart Procurement</title>
+
+    <link rel="stylesheet" href="../css/farmer.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <h1>Smart Procurement</h1>
+        </div>
+
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="register.html">
+                Register
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="book-slot.html">
+                Book Slot
+            </a>
+
+            <a href="live-queue.html" class="active">
+                Live Queue
+            </a>
+
+            <a href="track-status.html">
+                Track Status
+            </a>
+
+            <a href="../admin/login.html">
+                Admin
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= LIVE QUEUE ================= -->
+
+    <main class="queue-page">
+
+        <div class="queue-header">
+
+            <p class="section-label">
+                FARMER PORTAL
+            </p>
+
+            <h2>
+                Live Procurement Queue
+            </h2>
+
+            <p>
+                Monitor your position in the queue
+                and estimated waiting time.
+            </p>
+
+        </div>
+
+
+        <div class="queue-card">
+
+
+            <!-- QUEUE POSITION -->
+
+            <div class="queue-number">
+
+                <span>
+                    Your Current Position
+                </span>
+
+                <strong id="queuePosition">
+                    12
+                </strong>
+
+                <p>
+                    Farmers are currently ahead of you.
+                </p>
+
+            </div>
+
+
+            <!-- QUEUE INFORMATION -->
+
+            <div class="queue-info">
+
+
+                <div>
+
+                    <span>
+                        Booking ID
+                    </span>
+
+                    <strong id="queueBookingId">
+                        SP12345
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Procurement Centre
+                    </span>
+
+                    <strong id="queueCentre">
+                        Centre A
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Estimated Waiting Time
+                    </span>
+
+                    <strong id="waitingTime">
+                        60 Minutes
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- QUEUE STATUS -->
+
+            <div class="queue-status-box">
+
+                <h3>
+                    Queue Status
+                </h3>
+
+                <p id="queueStatus">
+                    Your slot is active.
+                    Please wait for your turn.
+                </p>
+
+            </div>
+
+
+            <!-- REFRESH -->
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="refreshQueue"
+            >
+                Refresh Queue
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            Smart Procurement System
+        </p>
+
+        <p>
+            Live Queue Monitoring
+        </p>
+
+    </footer>
+
+
+    <script src="../js/farmer.js"></script>
+
+</body>
+
+</html>

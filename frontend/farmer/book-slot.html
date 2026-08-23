@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Slot - Smart Procurement</title>
+
+    <link rel="stylesheet" href="../css/farmer.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <h1>Smart Procurement</h1>
+        </div>
+
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="register.html">
+                Register
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="book-slot.html" class="active">
+                Book Slot
+            </a>
+
+            <a href="live-queue.html">
+                Live Queue
+            </a>
+
+            <a href="track-status.html">
+                Track Status
+            </a>
+
+            <a href="../admin/login.html">
+                Admin
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= BOOK SLOT ================= -->
+
+    <main class="book-slot-page">
+
+
+        <div class="book-slot-header">
+
+            <p class="section-label">
+                FARMER PORTAL
+            </p>
+
+            <h2>
+                Book Procurement Slot
+            </h2>
+
+            <p>
+                Select your procurement centre,
+                date and preferred time.
+            </p>
+
+        </div>
+
+
+        <div class="booking-card">
+
+            <form id="bookingForm">
+
+
+                <!-- PROCUREMENT CENTRE -->
+
+                <div class="form-group">
+
+                    <label for="procurementCentre">
+                        Procurement Centre
+                    </label>
+
+                    <select
+                        id="procurementCentre"
+                        name="procurementCentre"
+                        required
+                    >
+
+                        <option value="">
+                            Select Procurement Centre
+                        </option>
+
+                        <option value="Centre A">
+                            Procurement Centre A
+                        </option>
+
+                        <option value="Centre B">
+                            Procurement Centre B
+                        </option>
+
+                        <option value="Centre C">
+                            Procurement Centre C
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="bookingDate">
+                        Select Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="bookingDate"
+                        name="bookingDate"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TIME -->
+
+                <div class="form-group">
+
+                    <label for="bookingTime">
+                        Select Time Slot
+                    </label>
+
+                    <select
+                        id="bookingTime"
+                        name="bookingTime"
+                        required
+                    >
+
+                        <option value="">
+                            Select Time
+                        </option>
+
+                        <option value="09:00 AM - 10:00 AM">
+                            09:00 AM - 10:00 AM
+                        </option>
+
+                        <option value="10:00 AM - 11:00 AM">
+                            10:00 AM - 11:00 AM
+                        </option>
+
+                        <option value="11:00 AM - 12:00 PM">
+                            11:00 AM - 12:00 PM
+                        </option>
+
+                        <option value="12:00 PM - 01:00 PM">
+                            12:00 PM - 01:00 PM
+                        </option>
+
+                        <option value="02:00 PM - 03:00 PM">
+                            02:00 PM - 03:00 PM
+                        </option>
+
+                        <option value="03:00 PM - 04:00 PM">
+                            03:00 PM - 04:00 PM
+                        </option>
+
+                        <option value="04:00 PM - 05:00 PM">
+                            04:00 PM - 05:00 PM
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PRODUCE TYPE -->
+
+                <div class="form-group">
+
+                    <label for="produceType">
+                        Produce Type
+                    </label>
+
+                    <select
+                        id="produceType"
+                        name="produceType"
+                        required
+                    >
+
+                        <option value="">
+                            Select Produce
+                        </option>
+
+                        <option value="Wheat">
+                            Wheat
+                        </option>
+
+                        <option value="Rice">
+                            Rice
+                        </option>
+
+                        <option value="Maize">
+                            Maize
+                        </option>
+
+                        <option value="Pulses">
+                            Pulses
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+
+                <div class="form-group">
+
+                    <label for="quantity">
+                        Approximate Quantity (Quintals)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        min="1"
+                        placeholder="Enter quantity"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ERROR -->
+
+                <div
+                    id="bookingError"
+                    class="form-error"
+                    style="display: none;"
+                ></div>
+
+
+                <!-- SUCCESS -->
+
+                <div
+                    id="bookingSuccess"
+                    class="booking-success"
+                    style="display: none;"
+                ></div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="booking-btn"
+                >
+                    Confirm Slot
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            Smart Procurement System
+        </p>
+
+        <p>
+            Slot Booking Portal
+        </p>
+
+    </footer>
+
+
+    <script src="../js/farmer.js"></script>
+
+</body>
+
+</html>
